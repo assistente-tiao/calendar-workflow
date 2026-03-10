@@ -16,10 +16,14 @@ Implemented foundation:
 - automated tests for the core logic
 
 Still pending:
-- validation against real calendar feeds end-to-end
 - real write integration to Outlook / iCloud
-- Discord operational flow refinement
-- final QA with real data
+- final QA of write flows with real data
+
+Latest progress added after the initial handoff:
+- Outlook, Cora and iCloud feeds were all validated with real data
+- briefing output was refined so Cora `Busy` blocks are treated as occupancy instead of noisy meeting titles
+- host-Python fallback path was stabilized via `setup_host.sh`
+- CLI gained operational commands and project checkpoint support
 
 ## Important business rules
 - Personal events go to **Outlook** by default.
@@ -41,6 +45,7 @@ Examples of family/contextual events:
 - `calendar-workflow-PRD.md` → product / architecture context
 - `calendar-workflow-TASKS.md` → task breakdown
 - `.env.example` → expected environment variables
+- `setup_host.sh` → pragmatic host setup script
 
 ## Environment variables expected
 Copy values into a private env file outside git:
@@ -62,30 +67,35 @@ Relevant context:
 - Host Python was later used as a pragmatic fallback path
 
 ## Main issue currently under investigation
-The project foundation exists, but real-feed validation got stuck on environment/runtime issues and then exposed a likely config problem:
-- host Python initially lacked `pydantic`, `httpx`, `icalendar`
-- after installing them on the host, the first real Outlook fetch failed with `httpx.UnsupportedProtocol`
-- probable cause: `OUTLOOK_ICS_URL` in the runtime env was invalid, incomplete, placeholder-like, or missing `http(s)` protocol
+The original blocker around feed validation has been reduced a lot.
+Current validated state:
+- Outlook feed works
+- Cora feed works
+- iCloud feed works
+- consolidated briefing works
+- routing works
+- checkpoint mechanism works
+
+Remaining hard problem:
+- real write integration to Outlook / iCloud
 
 ## What an external LLM should do first
 1. Read `calendar-workflow-PRD.md`
 2. Read `calendar-workflow-TASKS.md`
-3. Inspect `calendar_workflow/ingest.py`, `config.py`, `router.py`, `summary.py`
-4. Diagnose the current blocker around real-feed validation
-5. Propose a pragmatic execution plan task-by-task
-6. Avoid redesigning the whole project unnecessarily
+3. Inspect `calendar_workflow/ingest.py`, `config.py`, `router.py`, `summary.py`, `flow.py`, `checkpoint.py`
+4. Focus on the remaining gap: real write integration and final QA
+5. Avoid redesigning the whole project unnecessarily
 
 ## Handoff prompt
 Use this repo together with the following framing:
 
-You are entering a partially-built calendar orchestration project. The codebase already has the foundation, but the team lost time to runtime/venv friction and inconsistent execution discipline. Your job is to diagnose what is actually broken, prioritize based on first principles, avoid over-engineering, and give a concrete task-by-task plan to finish the project with real data.
+You are entering a partially-built calendar orchestration project. The codebase already has the foundation, and feed validation is now working with real data. Your job is to diagnose the best low-risk path to complete real writing to Outlook/iCloud, tighten QA, and finish the project without unnecessary redesign.
 
 Focus on:
-- validating real feeds
-- confirming parsing / timezone / all-day behavior
-- refining routing with real examples
-- preparing Discord operational flow
-- identifying the lowest-risk path for real writing later
+- preserving the working read path
+- refining routing and operational flow
+- selecting the lowest-risk write strategy
+- finalizing QA and delivery
 
 ## Security / repo scope
 This repo is intentionally sanitized.
