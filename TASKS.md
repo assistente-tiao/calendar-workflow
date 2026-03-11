@@ -1,13 +1,14 @@
 # TASKS.md — Tarefas
 
 ## Em Andamento
-- [ ] Calendar Workflow: integrar escrita real em Google (Tião Calendar) + invite da Letícia — estimativa: 1 sessão focada
+- [ ] Calendar Workflow: commit, push e PR final da escrita real em Google — estimativa: 30 min
 
 ## Próximos
 - [ ] Credenciais: receber ElevenLabs + YouTube do Roger
 - [ ] Projeto YouTube Pipeline: iniciar após credenciais
 
 ## Concluídos (últimos 7 dias)
+- [x] Calendar Workflow: integrar escrita real em Google (Tião Calendar) + invite da Letícia — 2026-03-11
 - [x] Calendar Workflow: consolidar leitura (Outlook + Cora + iCloud) — 2026-03-09
 - [x] Calendar Workflow: implementar conflitos + briefing 7h — 2026-03-09
 - [x] Calendar Workflow: implementar roteamento inicial — 2026-03-09

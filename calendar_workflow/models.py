@@ -60,3 +60,14 @@ class RoutedEvent(BaseModel):
     needs_confirmation: bool
     reason: str
     reminders: tuple[str, ...] = Field(default_factory=tuple)
+
+
+class AssistedCreatePlan(BaseModel):
+    model_config = ConfigDict(frozen=True)
+
+    title: str
+    category: EventCategory
+    needs_confirmation: bool
+    reason: str
+    attendees: tuple[str, ...] = Field(default_factory=tuple)
+    allowed_without_confirmation: bool = False

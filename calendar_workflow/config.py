@@ -19,6 +19,7 @@ class CalendarConfig(BaseModel):
     icloud_family_url: str = Field(alias="ICLOUD_FAMILY_URL")
     google_calendar_id: str = Field(default="", alias="GOOGLE_CALENDAR_ID")
     leticia_email: str = Field(default="", alias="LETICIA_EMAIL")
+    roger_email: str = Field(default="", alias="ROGER_EMAIL")
     timezone: str = Field(default="America/Sao_Paulo", alias="TIMEZONE")
     discord_briefing_hour: int = Field(default=7, alias="DISCORD_BRIEFING_HOUR")
 

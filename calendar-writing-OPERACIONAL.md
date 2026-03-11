@@ -20,30 +20,30 @@ Implementar escrita real assistida no **Google (Tião Calendar)** usando a conta
 - [x] M6 Registrar resultado/observações
 
 ### Fase 2 — Encapsular escrita no código
-- [ ] M7 Criar payload mínimo de criação de evento
-- [ ] M8 Criar interface `create_google_event(payload)`
-- [ ] M9 Retornar sucesso/erro estruturado
+- [x] M7 Criar payload mínimo de criação de evento
+- [x] M8 Criar interface `create_google_event(payload)`
+- [x] M9 Retornar sucesso/erro estruturado
 
 ### Fase 3 — Integrar ao roteador
-- [ ] M10 Integrar Google Writer ao roteador
-- [ ] M11 Implementar fluxo: interpretar -> confirmar -> criar -> responder
-- [ ] M12 Aplicar regras: Google sem invite / Google + invite Letícia / confirmar trabalho
-- [ ] M13 Garantir mensagens claras de confirmação
+- [x] M10 Integrar Google Writer ao roteador
+- [x] M11 Implementar fluxo: interpretar -> confirmar -> criar -> responder
+- [x] M12 Aplicar regras: Google sem invite / Google + invite Letícia / confirmar trabalho
+- [x] M13 Garantir mensagens claras de confirmação
 
 ### Fase 4 — Invite Letícia
-- [ ] M14 Confirmar o e-mail da Letícia a ser usado no invite
+- [x] M14 Confirmar o e-mail da Letícia a ser usado no invite
 - [x] M15 Implementar inclusão de attendee quando aplicável
-- [ ] M16 Testar evento familiar com invite
+- [x] M16 Testar evento familiar com invite
 
 ### Fase 5 — Segurança e QA
-- [ ] M17 Bloquear trabalho sem confirmação
-- [ ] M18 Bloquear convidados além da Letícia sem permissão
-- [ ] M19 Evitar submit duplicado
-- [ ] M20 Adicionar tratamento de erro útil
-- [ ] M21 Adicionar/atualizar testes unitários
-- [ ] M22 Rodar smoke tests Google + leitura consolidada
-- [ ] M23 Validar briefing + conflitos após escrita
-- [ ] M24 Atualizar docs/checkpoint/learnings
+- [x] M17 Bloquear trabalho sem confirmação
+- [x] M18 Bloquear convidados além da Letícia sem permissão
+- [x] M19 Evitar submit duplicado
+- [x] M20 Adicionar tratamento de erro útil
+- [x] M21 Adicionar/atualizar testes unitários
+- [x] M22 Rodar smoke tests Google + leitura consolidada
+- [x] M23 Validar briefing + conflitos após escrita
+- [x] M24 Atualizar docs/checkpoint/learnings
 - [ ] M25 Commit, push e PR final da escrita real
 
 ## Blockers reais que justificam pausa

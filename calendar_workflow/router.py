@@ -3,31 +3,31 @@ from __future__ import annotations
 from calendar_workflow.models import EventCategory, RoutedEvent
 
 FAMILY_KEYWORDS = (
-    "leticia",
-    "família",
-    "familia",
-    "sogro",
-    "sogra",
-    "jacarei",
-    "praia",
-    "anivers",
-    "roger na ",
-    "leticia em ",
-    "viagem internacional",
+    'leticia',
+    'família',
+    'familia',
+    'sogro',
+    'sogra',
+    'jacarei',
+    'praia',
+    'anivers',
+    'roger na ',
+    'leticia em ',
+    'viagem internacional',
 )
 WORK_KEYWORDS = (
-    "cora",
-    "kaszek",
-    "escritorio",
-    "escritório",
-    "reunião",
-    "reuniao",
-    "cliente",
+    'cora',
+    'kaszek',
+    'escritorio',
+    'escritório',
+    'reunião',
+    'reuniao',
+    'cliente',
 )
-TRAVEL_KEYWORDS = ("viagem", "voo", "aeroporto", "hotel")
-FRIENDS_KEYWORDS = ("amigos", "bar", "churrasco")
-PARTY_KEYWORDS = ("festa", "casamento", "aniversário", "aniversario")
-HEALTH_KEYWORDS = ("médico", "medico", "dentista", "consulta", "exame")
+TRAVEL_KEYWORDS = ('viagem', 'voo', 'aeroporto', 'hotel')
+FRIENDS_KEYWORDS = ('amigos', 'bar', 'churrasco')
+PARTY_KEYWORDS = ('festa', 'casamento', 'aniversário', 'aniversario')
+HEALTH_KEYWORDS = ('médico', 'medico', 'dentista', 'consulta', 'exame')
 
 
 def classify_text(text: str) -> EventCategory:
@@ -50,12 +50,12 @@ def classify_text(text: str) -> EventCategory:
 def reminders_for_category(category: EventCategory) -> tuple[str, ...]:
     mapping = {
         EventCategory.WORK: (),
-        EventCategory.PERSONAL: ("1 dia antes",),
-        EventCategory.FAMILY: ("1 dia antes",),
-        EventCategory.TRAVEL: ("1 semana antes", "24h antes"),
-        EventCategory.FRIENDS: ("1 dia antes",),
-        EventCategory.PARTIES: ("1 dia antes",),
-        EventCategory.OTHER: ("2h antes",),
+        EventCategory.PERSONAL: ('1 dia antes',),
+        EventCategory.FAMILY: ('1 dia antes',),
+        EventCategory.TRAVEL: ('1 semana antes', '24h antes'),
+        EventCategory.FRIENDS: ('1 dia antes',),
+        EventCategory.PARTIES: ('1 dia antes',),
+        EventCategory.OTHER: ('2h antes',),
     }
     return mapping[category]
 
@@ -66,25 +66,25 @@ def route_event_request(title: str) -> RoutedEvent:
         return RoutedEvent(
             title=title,
             category=category,
-            destination="confirmar",
+            destination='google',
             needs_confirmation=True,
-            reason="Evento de trabalho sempre exige confirmação antes de gravar.",
+            reason='Evento de trabalho exige confirmação antes de gravar no Google.',
             reminders=reminders_for_category(category),
         )
-    if category is EventCategory.FAMILY:
+    if category in {EventCategory.FAMILY, EventCategory.TRAVEL}:
         return RoutedEvent(
             title=title,
             category=category,
-            destination="icloud",
-            needs_confirmation=True,
-            reason="Evento com contexto familiar/Letícia deve ir para o iCloud no começo.",
+            destination='google',
+            needs_confirmation=False,
+            reason='Evento familiar/viagem vai para o Google com attendees padrão.',
             reminders=reminders_for_category(category),
         )
     return RoutedEvent(
         title=title,
         category=category,
-        destination="outlook",
+        destination='google',
         needs_confirmation=False,
-        reason="Evento pessoal padrão vai para o Outlook pessoal.",
+        reason='Google é a fonte única de escrita.',
         reminders=reminders_for_category(category),
     )
