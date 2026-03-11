@@ -10,9 +10,11 @@
 - **Telegram:** Backup e notificações do pipeline YouTube
 
 ## Integrações
-- **GitHub:** Repos do projeto, PRs, issues (github.com/roliveira17)
+- **GitHub (Tião):** github.com/assistente-tiao — conta própria do agente
+- **GitHub (Roger):** github.com/roliveira17 — repos do Roger
+- **Gmail (Tião):** assistente.tiao@gmail.com
 - **Google Calendar:** Agenda pessoal do Roger
-- **Gmail:** Email pessoal
+- **Gmail (Roger):** Email pessoal do Roger
 - **ElevenLabs:** TTS para narração dos vídeos
 - **YouTube API:** Upload e gerenciamento de vídeos
 
@@ -32,7 +34,15 @@ Em `~/.openclaw/workspace/templates/`:
 - **LEARNINGS-template.md** — Formato padrão de LEARNINGS.md por projeto
 
 ## SSH Hosts
-- hostinger-vps → [IP a configurar], user: [a definir]
+- hostinger-vps → srv1301795, user: root
+
+
+## VPS — Specs confirmadas (2026-03-09)
+- OS: Ubuntu 24.04.4 LTS, kernel 6.8.0-101-generic, x86_64
+- Disco: 95.82GB (uso ~7.4%)
+- Ferramentas: git 2.43.0, python3 3.12.3, pip3 24.0, node v22.22.1, npm 10.9.4, ffmpeg 6.1.1, gh 2.45.0, tmux 3.4, jq 1.7, curl 8.5.0
+- Git global: user.name=Tiao, user.email=tiao@assistente.dev
+- SSH: /root/.ssh com authorized_keys; GitHub SSH + gh auth com conta assistente-tiao
 
 ## Notas
 - Budget total: ~$50/mês (tudo incluso: APIs, servidor, ferramentas)
