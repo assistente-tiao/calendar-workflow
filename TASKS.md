@@ -1,18 +1,19 @@
 # TASKS.md — Tarefas
 
 ## Em Andamento
-*Nenhuma*
+- [ ] Calendar Workflow: integrar escrita real em Google (Tião Calendar) + invite da Letícia — estimativa: 1 sessão focada
 
 ## Próximos
-- [ ] Calendar Workflow: validar URLs reais em `~/.openclaw/credentials/calendar_sources.env`
-- [ ] Calendar Workflow: conectar escrita real em Outlook/iCloud
 - [ ] Credenciais: receber ElevenLabs + YouTube do Roger
 - [ ] Projeto YouTube Pipeline: iniciar após credenciais
 
 ## Concluídos (últimos 7 dias)
 - [x] Calendar Workflow: consolidar leitura (Outlook + Cora + iCloud) — 2026-03-09
 - [x] Calendar Workflow: implementar conflitos + briefing 7h — 2026-03-09
-- [x] Calendar Workflow: implementar roteamento Outlook vs iCloud com confirmação inicial — 2026-03-09
+- [x] Calendar Workflow: implementar roteamento inicial — 2026-03-09
+- [x] Calendar Workflow: validar Outlook + Cora + iCloud com dados reais — 2026-03-10
+- [x] Calendar Workflow: autenticar Google Calendar do Tião no VPS — 2026-03-11
+- [x] Calendar Workflow: criar Tião Calendar como fonte da verdade — 2026-03-11
 - [x] Bootstrap: leitura completa do workspace + validação dos 6 templates — 2026-03-09
 - [x] Bootstrap: registrar specs/health da VPS a partir do terminal do Roger — 2026-03-09
 - [x] Bootstrap: confirmar ferramentas instaladas e versões — 2026-03-09

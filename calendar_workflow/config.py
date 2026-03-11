@@ -17,6 +17,8 @@ class CalendarConfig(BaseModel):
     outlook_ics_url: str = Field(alias="OUTLOOK_ICS_URL")
     cora_ics_url: str = Field(alias="CORA_ICS_URL")
     icloud_family_url: str = Field(alias="ICLOUD_FAMILY_URL")
+    google_calendar_id: str = Field(default="", alias="GOOGLE_CALENDAR_ID")
+    leticia_email: str = Field(default="", alias="LETICIA_EMAIL")
     timezone: str = Field(default="America/Sao_Paulo", alias="TIMEZONE")
     discord_briefing_hour: int = Field(default=7, alias="DISCORD_BRIEFING_HOUR")
 

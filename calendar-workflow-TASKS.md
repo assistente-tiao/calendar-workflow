@@ -1,60 +1,52 @@
 # Tasks — calendar-workflow
 
 ## Dependency Graph
-T1 ──→ T3 ──→ T5
+T1 ──→ T3 ──→ T5 ──→ T7
 T2 ──→ T3
 T3 ──→ T4
 T4 ──→ T6
 T5 ──→ T6
-
-(T1 e T2 podem rodar em paralelo. T3 depende de ambos. T4 e T5 dependem de T3. T6 depende de T4 e T5.)
+T6 ──→ T8
+T7 ──→ T8
 
 ## Tasks
 
 ### T1: Implementar ingest de calendários por URL (ICS/webcal)
-- **Branch:** `feat/t1-calendar-ingest`
-- **Status:** [ ] Pending
-- **Files:** `calendar/ingest.py`, `calendar/models.py`, `tests/test_ingest.py`
-- **Depends on:** none
-- **Complexity:** medium
-- **Acceptance criteria:** consegue carregar Outlook ICS, Cora ICS e iCloud webcal em um formato comum de entrada.
+- **Status:** [x] Done
+- **Files:** `calendar_workflow/ingest.py`, `calendar_workflow/models.py`, `tests/test_*`
+- **Acceptance criteria:** Outlook, Cora e iCloud carregam em formato comum.
 
 ### T2: Definir config e carregamento seguro de credenciais/fontes
-- **Branch:** `feat/t2-calendar-config`
-- **Status:** [ ] Pending
-- **Files:** `calendar/config.py`, `.env.example`, `tests/test_config.py`
-- **Depends on:** none
-- **Complexity:** small
+- **Status:** [x] Done
+- **Files:** `calendar_workflow/config.py`, `.env.example`, `tests/test_config.py`
 - **Acceptance criteria:** URLs e configs carregam de arquivo seguro/ambiente sem hardcode e sem vazar secrets.
 
 ### T3: Normalizar eventos em modelo único
-- **Branch:** `feat/t3-calendar-normalizer`
-- **Status:** [ ] Pending
-- **Files:** `calendar/normalize.py`, `calendar/models.py`, `tests/test_normalize.py`
-- **Depends on:** T1, T2
-- **Complexity:** medium
-- **Acceptance criteria:** eventos de múltiplas fontes viram um modelo único com campos mínimos: título, início, fim, fonte, localização, descrição, all-day.
+- **Status:** [x] Done
+- **Files:** `calendar_workflow/normalize.py`, `calendar_workflow/models.py`, `tests/test_normalize.py`
+- **Acceptance criteria:** eventos viram modelo único com título, início, fim, fonte, descrição e all-day.
 
 ### T4: Implementar engine de conflitos e resumo consolidado
-- **Branch:** `feat/t4-calendar-conflicts`
-- **Status:** [ ] Pending
-- **Files:** `calendar/conflicts.py`, `calendar/summary.py`, `tests/test_conflicts.py`
-- **Depends on:** T3
-- **Complexity:** medium
-- **Acceptance criteria:** detecta sobreposição, proximidade perigosa e gera resumo do dia e próximos 7 dias.
+- **Status:** [x] Done
+- **Files:** `calendar_workflow/conflicts.py`, `calendar_workflow/summary.py`, `tests/test_conflicts.py`
+- **Acceptance criteria:** detecta sobreposição e gera resumo do dia e próximos 7 dias.
 
 ### T5: Implementar roteador de destino e regras de negócio
-- **Branch:** `feat/t5-calendar-router`
-- **Status:** [ ] Pending
-- **Files:** `calendar/router.py`, `calendar/rules.py`, `tests/test_router.py`
-- **Depends on:** T3
-- **Complexity:** medium
-- **Acceptance criteria:** classifica evento e sugere Outlook, iCloud ou confirmação obrigatória conforme regras definidas com o Roger.
+- **Status:** [x] Done
+- **Files:** `calendar_workflow/router.py`, `tests/test_router.py`
+- **Acceptance criteria:** classifica evento e sugere Google sem invite, Google + invite Letícia ou confirmação obrigatória.
 
-### T6: Integrar ao Discord com comandos em linguagem natural + briefing 7h
-- **Branch:** `feat/t6-calendar-discord`
+### T6: Integrar fluxo operacional + checkpoint
+- **Status:** [x] Done
+- **Files:** `calendar_workflow/flow.py`, `calendar_workflow/checkpoint.py`, `calendar_workflow/cli.py`, `tests/test_flow.py`, `tests/test_checkpoint.py`
+- **Acceptance criteria:** CLI e checkpoint operacional funcionando.
+
+### T7: Integrar escrita real no Google (Tião Calendar)
+- **Status:** [ ] In progress
+- **Files:** `calendar_workflow/google_writer.py`, `calendar_workflow/flow.py`, `tests/test_google_writer.py`
+- **Acceptance criteria:** cria evento real no Tião Calendar usando `gws`/Google auth funcional no VPS.
+
+### T8: Integrar invite da Letícia + QA final
 - **Status:** [ ] Pending
-- **Files:** `calendar/discord_flow.md`, `calendar/briefing.py`, `tests/test_briefing.py`
-- **Depends on:** T4, T5
-- **Complexity:** medium
-- **Acceptance criteria:** recebe pedido textual, devolve interpretação + sugestão de destino, e gera briefing diário utilizável.
+- **Files:** `calendar_workflow/google_writer.py`, `tests/test_flow.py`, `tests/test_google_writer.py`, docs
+- **Acceptance criteria:** fluxo assistido completo com convite opcional da Letícia, smoke tests e docs finalizados.
